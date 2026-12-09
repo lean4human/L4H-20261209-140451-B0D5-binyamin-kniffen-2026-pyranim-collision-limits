@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-140451-B0D5-binyamin-kniffen-2026-pyranim-collision-limits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each width $n\\ge 1$, let $\\mathcal T_n$ be the finite set of all stable Pyranim positions of width $n$. Write $X\\simeq Y$ for game isomorphism. Let $p_n$ be the probability of $X\\simeq Y$ when $X$ and $Y$ are drawn independently and uniformly from $\\mathcal T_n$. Let $q_n$ be the probability of the same event when the ordered pair $(X,Y)$ is drawn uniformly from the pairs of distinct positions in $\\mathcal T_n$.\n\nDo both probabilities decay to zero subexponentially as $n\\to\\infty$ through all positive integer widths? The target is\n\n$$\n\\lim_{n\\to\\infty}p_n^{1/n}=1,\\qquad \\lim_{n\\to\\infty}p_n=0,\\qquad\n\\lim_{n\\to\\infty}q_n^{1/n}=1,\\qquad \\lim_{n\\to\\infty}q_n=0.\n$$",
+          "title": "Subexponential decay of the Pyranim game-isomorphism probability",
+          "value": "The root limit measures the exponential scale of the collision probability. The zero limit tests whether a coincidence becomes rare among the Catalan family of stable positions. Both limits concern the sizes of the game-isomorphism classes."
+        },
+        "zh": {
+          "statement": "对每个宽度 $n\\ge 1$，记 $\\mathcal T_n$ 为宽度为 $n$ 的全部稳定 Pyranim 局面构成的有限集合，记 $X\\simeq Y$ 表示两个局面游戏同构。从 $\\mathcal T_n$ 中独立、均匀地抽取 $X$ 和 $Y$ 时，记两者同构的概率为 $p_n$。在 $\\mathcal T_n$ 中由两个不同局面组成的有序对中均匀抽取 $(X,Y)$ 时，记同一事件的概率为 $q_n$。\n\n当 $n$ 遍历全部正整数宽度并趋于无穷时，这两种同构概率是否都以次指数速度趋于零？目标为\n\n$$\n\\lim_{n\\to\\infty}p_n^{1/n}=1,\\qquad \\lim_{n\\to\\infty}p_n=0,\\qquad\n\\lim_{n\\to\\infty}q_n^{1/n}=1,\\qquad \\lim_{n\\to\\infty}q_n=0.\n$$",
+          "title": "Pyranim 局面游戏同构概率的次指数衰减",
+          "value": "根极限刻画同构概率的指数尺度，趋零极限检验卡特兰计数的稳定局面中同构事件是否越来越罕见。两个极限都反映游戏同构类的大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yoav Binyamin",
+          "Evan Kniffen"
+        ],
+        "locator": "Section 5.3, item 4, p. 15, from “Moreover, what is the probability” through “the subexponential decay of this probability”.",
+        "path": "README.md",
+        "prior_credit": "Binyamin and Kniffen define the game in Definitions 1.1–1.3, count stable positions in Proposition 2.2, and classify game isomorphism in Corollary 5.1.",
+        "revision": "09a0aa444c3ad3114b7244178f1eb47af346324b",
+        "sha256": "3e9cf4cb74e1b21628d64d7ea3750bcf111b3c1d5d61a2169f07558026f3934b"
+      },
+      "state": "preparing",
+      "target_digest": "da9be0c1518978c73db71319b88fa19a7515c040ca44d4e78593ef377b8f97ac"
+    }
+  }
 }
