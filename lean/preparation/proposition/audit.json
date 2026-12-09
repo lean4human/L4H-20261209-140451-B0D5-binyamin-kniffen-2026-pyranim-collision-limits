@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "自然数宽度零只影响函数的单点全定义值，atTop 极限不受其影响，正宽度要求与题面 n≥1 保持一致。",
+      "clause": "paper-question-and-limits",
+      "conclusion": "目标的第一、第二项分别表达独立抽样概率的 n 次方根趋于一和概率趋于零，第三、第四项对不同有序对作同样表达，方向与次指数衰减一致。",
+      "definitions": "原文的随机局面和游戏同构由前置定义给出，目标把两个概率分别编码为碰撞对和不同碰撞对的有限基数比。",
+      "dependencies": "本条仅依赖 Target 中 wishpool_target_prop 及两个概率定义，Solution 的最终证明调用固定上游 result 的四项合取。",
+      "hypotheses": "目标没有加入论文未有的数值假设，宽度只由 Interval 的端点条件约束，正宽度解释在 README 中明确。",
+      "nonvacuity": "Stable n 是有限区间集上的下集集合，空局面始终存在，正宽度还有单筹码局面，因此概率对象和不同对对象并非空语义。",
+      "quantifiers": "论文问题针对宽度 n 的 T_n 并让 n 趋于无穷，冻结目标用自然数 atTop 表达同一全宽度尾部量词，四个合取项各自量化所有足够大的宽度。",
+      "scope_and_credit": "原文命题归 Yoav Binyamin 与 Evan Kniffen，冻结题面对随机抽样歧义作了明确扩展，形式化证明归固定 TrureTuring 声明及 Solution 的映射。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "left_pos 排除空区间，right_le_width 允许端点等于 n，空集合满足下集条件，覆盖原文边界。",
+      "clause": "paper-stable-positions",
+      "conclusion": "该条把原文的稳定局面总体逐项对应到 Target 的 PyranimCollision.Stable，没有改变对象或把满底行子类误当成总体。",
+      "definitions": "目标的 left、right、left_pos、left_le_right、right_le_width 恰好表示非空区间 [i,j] 且 1≤i≤j≤n，PartialOrder 的 le 恰好是包含关系方向。",
+      "dependencies": "后续 chipCount、概率和游戏递归均建立在该 Stable 类型及其有限性实例上，Solution 的 positionEquiv 逐点运输它。",
+      "hypotheses": "Stable 使用 IsLowerSet，因此包含一个区间时包含其所有子区间，目标还保留空下集和缺少全部底筹码的下集。",
+      "nonvacuity": "有限端点范围给出有限 Interval 类型，空下集和每个单区间下集提供实际稳定位置。",
+      "quantifiers": "原文对任意 n 定义 P_n 和所有稳定局面 T_n，目标对每个自然 n 构造相同参数化的 Interval 与 Stable。",
+      "scope_and_credit": "该定义对应论文定义 1.1 与第 1.1 节，作者归属保持为 Binyamin–Kniffen，本站只作精确 Lean 形式化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "边界区间不存在的上方筹码不可能满足相应端点条件，因而按原文 indices outside P_n are absent 处理。",
+      "clause": "paper-visibility-and-options",
+      "conclusion": "Options 的载体是后继局面 J 而非所选筹码 c，因此相同后继只出现一次，正好实现原文 Opt(X) 的 distinct successor positions。",
+      "definitions": "LeftAbove 和 RightAbove 分别是 [i−1,j] 与 [i,j+1]，Visible 要求 c 在 I 中且两者不同时在场，removeChip 保留 I 中不包含 c 的区间。",
+      "dependencies": "GameIso 的递归下降由 chipCount_lt_of_option 和 legalOption_wellFounded 支撑，概率只使用这些实际后继诱导的碰撞关系。",
+      "hypotheses": "LegalOption 只从 Visible 的筹码产生后继，并令后继等于删除所选筹码及其所有上方超区间后的稳定下集。",
+      "nonvacuity": "每个非空稳定局面存在可见筹码，且删除严格减少有限筹码数，递归游戏定义具有良好基础。",
+      "quantifiers": "原文对每个存活筹码判断两个可能紧邻上方筹码是否同时存在，目标对任意 I、c 用存在量词表达同一判断。",
+      "scope_and_credit": "该条对应论文定义 1.2 及引理 3.1 的支持连锁，作者的游戏规则归属不因 Lean 命名空间改变。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空局面的 Options 为空，空类型之间的唯一等价给出只与空局面同构的基例，符合论文说明。",
+      "clause": "paper-game-isomorphism",
+      "conclusion": "该条没有把图同构、偏序同构或筹码标签同构替代游戏同构，碰撞关系只由递归后继双射决定。",
+      "definitions": "目标 GameIso 在 Options I 与 Options J 之间取等价，并要求每个 a 的值与 e a 的值递归 GameIso，Options 已合并重复后继。",
+      "dependencies": "collisionProbability 和 distinctCollisionProbability 只依赖 GameIso 的命题，不额外使用论文后文的分类结论。",
+      "hypotheses": "递归调用只作用于 LegalOption 后继，chipCount 严格下降，故 well-founded 定义与原文的终止性一致。",
+      "nonvacuity": "有限 Options 由有限 Stable 和 LegalOption 子类型得到，等价关系和 Nat.card 均有定义。",
+      "quantifiers": "原文对两个局面 X、Y 要求其 distinct successor sets 之间存在双射，并对双射下的每个后继递归要求同构，目标使用同样的全称量词。",
+      "scope_and_credit": "该条对应论文定义 1.3，证明贡献通过 Solution 的 positionEquiv 和 gameIso_transport 连接到固定上游声明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 的全定义取值不参与 atTop，n≥1 时 distinctPairs 非空且 q_n 的条件抽样解释成立。",
+      "clause": "frozen-sampling-conventions",
+      "conclusion": "Target 的四个 Tendsto 按目标次序逐一表达 p_n 根极限、p_n 趋零、q_n 根极限和 q_n 趋零，方向全部保持。",
+      "definitions": "collisionProbability 的分母是 Stable 基数平方，DistinctCollisionPairs 与 DistinctPairs 的商分别是不同碰撞对与不同有序对的基数比。",
+      "dependencies": "Solution 以 collisionPairsEquiv 和 distinctCollisionPairsEquiv 保持基数，再调用固定声明 result，未改变抽样模型。",
+      "hypotheses": "独立抽样包含对角线，distinct 抽样排除 I=J，且两者都在完整 Stable 总体上取样，正是冻结 README 的明示解释。",
+      "nonvacuity": "Stable 的有限性保证所有基数有限，正宽度至少有空局面和非空局面，排除不同对分母为零的情况。",
+      "quantifiers": "冻结题面对每个正宽度分别量化独立均匀抽样的所有有序对，以及不同局面的所有有序对，极限再遍历全部正宽度。",
+      "scope_and_credit": "独立与不同对两种取样是冻结材料为消解原文随机选择歧义作出的记录，原论文仍是题源，形式化结果归固定上游证明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e134d5770ad8cb4e0d4111143c50a5e3a5c5ee4cd942260efd5f1aaa11d00ab",
+  "repository": "lean4human/L4H-20261209-140451-B0D5-binyamin-kniffen-2026-pyranim-collision-limits",
+  "reviewer_operation": "site-review-OqnvSzTn8sCyc1W56b4IHJCXoz6Nco6K3ofPcD2C6E0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "我核对了论文第 1.1–1.2 节的对象、稳定性、可见移动和递归同构定义，以及第 5.3 节第 4 项的随机局面问题、根极限公式和次指数衰减措辞。冻结 README 进一步固定独立抽样与不同有序对两种解释，Target 将四个要求逐一写成 atTop 上的 Tendsto。其余同篇独立问题是三维或一般维数计数、高维图/超图/偏序对应、B/C/D 型正根偏序游戏、随机起点同构类期望，以及本题的随机状态概率问题，均未被混入本目标。",
+  "source_digest": "3e9cf4cb74e1b21628d64d7ea3750bcf111b3c1d5d61a2169f07558026f3934b",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do both probabilities decay to zero subexponentially as $n\\to\\infty$ through all positive integer widths? The target is\n\n$$\n\\lim_{n\\to\\infty}p_n^{1/n}=1,\\qquad \\lim_{n\\to\\infty}p_n=0,\\qquad\n\\lim_{n\\to\\infty}q_n^{1/n}=1,\\qquad \\lim_{n\\to\\infty}q_n=0.\n$$",
+      "id": "paper-question-and-limits",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => PyranimCollision.collisionProbability n ^ ((n : ℝ)⁻¹)) atTop (𝓝 1) ∧\n  Tendsto PyranimCollision.collisionProbability atTop (𝓝 0) ∧\n  Tendsto (fun n : ℕ => PyranimCollision.distinctCollisionProbability n ^ ((n : ℝ)⁻¹))\n    atTop (𝓝 1) ∧\n  Tendsto PyranimCollision.distinctCollisionProbability atTop (𝓝 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chips are the nonempty intervals $[i,j]$ with $1\\le i\\le j\\le n$, ordered by inclusion. A stable position is an order ideal of these chips. The population includes the empty position and positions with missing bottom chips.",
+      "id": "paper-stable-positions",
+      "lean_fragment": "/-- A chip is a nonempty interval in the base row of a width `n` pyramid. -/\n@[ext]\nstructure PyranimCollision.Interval",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A chip in the position is visible if it has at most one of the two possible immediate upper chips $[i-1,j]$ and $[i,j+1]$ present. A legal move plays a visible chip and deletes it along with every surviving interval that contains it. Game isomorphism means there is a bijection between the sets of distinct legal successors that pairs game-isomorphic positions recursively.",
+      "id": "paper-visibility-and-options",
+      "lean_fragment": "def PyranimCollision.Visible (I : PyranimCollision.Stable n) (c : PyranimCollision.Interval n) : Prop :=\n  c ∈ I.val ∧ ¬ ((∃ u ∈ I.val, PyranimCollision.LeftAbove c u) ∧\n    (∃ u ∈ I.val, PyranimCollision.RightAbove c u))\n\ndef PyranimCollision.LegalOption (I J : PyranimCollision.Stable n) : Prop :=\n  ∃ c, PyranimCollision.Visible I c ∧ J = PyranimCollision.removeChip I c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Game isomorphism means there is a bijection between the sets of distinct legal successors that pairs game-isomorphic positions recursively.",
+      "id": "paper-game-isomorphism",
+      "lean_fragment": "/-- Game isomorphism matches the actual successors by a recursive bijection. -/\nnoncomputable def PyranimCollision.GameIso",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p_n$ be the probability of $X\\simeq Y$ when $X$ and $Y$ are drawn independently and uniformly from $\\mathcal T_n$. Let $q_n$ be the probability of the same event when the ordered pair $(X,Y)$ is drawn uniformly from the pairs of distinct positions in $\\mathcal T_n$.",
+      "id": "frozen-sampling-conventions",
+      "lean_fragment": "noncomputable def PyranimCollision.collisionProbability (n : ℕ) : ℝ :=\n  (Nat.card (PyranimCollision.CollisionPairs n) : ℝ) / (Nat.card (PyranimCollision.Stable n) : ℝ) ^ 2\n\nnoncomputable def PyranimCollision.distinctCollisionProbability (n : ℕ) : ℝ :=\n  (Nat.card (PyranimCollision.DistinctCollisionPairs n) : ℝ) /\n    (Nat.card (PyranimCollision.DistinctPairs n) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-09a0aa444c3ad3114b7244178f1eb47af346324b",
+  "reading": {
+    "en": {
+      "contribution": "The target defines interval chips, lower-set stable positions, visible moves with their support cascade, recursive game isomorphism, and exact finite-cardinality collision ratios. It asks for the root limit and zero limit for both sampling conventions over all widths at infinity.",
+      "credit": "The mathematical question and all game definitions are credited to Yoav Binyamin and Evan Kniffen, Enumerating Pyranim Isomorphisms, arXiv:2611.16153v1, Section 5.3 item 4 and Definitions 1.1–1.3. The formal proof is separately credited to the pinned TrureTuring declaration.",
+      "motivation": "Section 5.3 item 4 asks how often two stable Pyranim states are game-isomorphic and explicitly mentions subexponential decay. The frozen statement makes the sampling convention precise and records both the independent and distinct-pair interpretations.",
+      "statement": "For each width $n\\ge 1$, let $\\mathcal T_n$ be the finite set of all stable Pyranim positions of width $n$. Write $X\\simeq Y$ for game isomorphism. Let $p_n$ be the probability of $X\\simeq Y$ when $X$ and $Y$ are drawn independently and uniformly from $\\mathcal T_n$. Let $q_n$ be the probability of the same event when the ordered pair $(X,Y)$ is drawn uniformly from the pairs of distinct positions in $\\mathcal T_n$.\n\nDo both probabilities decay to zero subexponentially as $n\\to\\infty$ through all positive integer widths? The target is\n\n$$\n\\lim_{n\\to\\infty}p_n^{1/n}=1,\\qquad \\lim_{n\\to\\infty}p_n=0,\\qquad\n\\lim_{n\\to\\infty}q_n^{1/n}=1,\\qquad \\lim_{n\\to\\infty}q_n=0.\n$$",
+      "title": "Subexponential decay of the Pyranim game-isomorphism probability"
+    },
+    "zh": {
+      "contribution": "目标定义区间筹码、下集稳定局面、带支持连锁删除的可见移动、递归游戏同构以及精确的有限基数概率比，并要求两种抽样在所有宽度趋于无穷时分别满足根极限和趋零极限。",
+      "credit": "数学问题及游戏定义归于 Yoav Binyamin 与 Evan Kniffen 的 Enumerating Pyranim Isomorphisms，arXiv:2611.16153v1，第 5.3 节第 4 项及定义 1.1–1.3。形式化证明另归于固定 TrureTuring 声明。",
+      "motivation": "论文第 5.3 节第 4 项询问两个稳定 Pyranim 局面游戏同构的概率，并明确提到该概率的次指数衰减。冻结题面把抽样约定写明，同时记录独立抽样和不同局面有序对两种解释。",
+      "statement": "对每个宽度 $n\\ge 1$，记 $\\mathcal T_n$ 为宽度为 $n$ 的全部稳定 Pyranim 局面构成的有限集合，记 $X\\simeq Y$ 表示两个局面游戏同构。从 $\\mathcal T_n$ 中独立、均匀地抽取 $X$ 和 $Y$ 时，记两者同构的概率为 $p_n$。在 $\\mathcal T_n$ 中由两个不同局面组成的有序对中均匀抽取 $(X,Y)$ 时，记同一事件的概率为 $q_n$。\n\n当 $n$ 遍历全部正整数宽度并趋于无穷时，这两种同构概率是否都以次指数速度趋于零？目标为\n\n$$\n\\lim_{n\\to\\infty}p_n^{1/n}=1,\\qquad \\lim_{n\\to\\infty}p_n=0,\\qquad\n\\lim_{n\\to\\infty}q_n^{1/n}=1,\\qquad \\lim_{n\\to\\infty}q_n=0.\n$$",
+      "title": "Pyranim 局面游戏同构概率的次指数衰减"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-140451-B0D5-binyamin-kniffen-2026-pyranim-collision-limits",
+  "review_scope": {
+    "boundary_cases": "width zero 处实数除法和零次幂按 Lean 的全定义取值，但 atTop 极限忽略该点。n≥1 时不同有序对非空，且目标明确包含空局面与缺底局面。",
+    "correspondence": {
+      "conclusion": "目标按同一排列给出 collisionProbability 的根极限为一和趋零极限为零，再给出 distinctCollisionProbability 的根极限为一和趋零极限为零。",
+      "correspondence": "Interval 的左右端点条件与 P_n 完全对应，Stable 是下集，Visible 检查两个紧邻上方区间至多一个存在，removeChip 删除包含所选筹码的所有区间，Options 由后继局面本身构成故合并重复后继。",
+      "definitions": "原文把 P_n 定义为非空区间按包含关系排列的偏序，把稳定局面定义为序理想，并在定义 1.2–1.3 中定义可见筹码、合法后继和递归游戏同构。",
+      "hypotheses": "目标量词遍历每个自然宽度 n，稳定总体包含空局面和缺少底行筹码的局面，独立概率使用全部有序对，不同局面概率使用全部不同有序对。",
+      "reviewer": "site-review-OqnvSzTn8sCyc1W56b4IHJCXoz6Nco6K3ofPcD2C6E0",
+      "scope": "论文只指定随机局面而未指定是否放回，冻结材料明确选择独立均匀抽样并补充给定不同局面的均匀有序对。该扩展在题面和档案中明示，Solution 只证明冻结命题。",
+      "source_statement": "原文第 5.3 节第 4 项询问 T_n 中两个随机局面同构的概率，给出 n 次方根趋于一的公式并要求研究次指数衰减。冻结题面将其具体化为 p_n 与 q_n 的四个极限。"
+    },
+    "dependencies": "Solution.lean 通过逐筹码、逐局面、逐后继的等价映射把冻结命题归约到固定提交中的 PyranimCollisionLimits.result，声明位置和提交 SHA 均由交接材料固定。",
+    "domains": "Interval 使用 1≤left≤right≤n 的自然数端点，Stable 是该有限区间集合的集合下集，概率在实数中由 Nat.card 的有限基数比定义。",
+    "nonvacuity": "每个稳定局面总体含空局面并由有限区间集诱导有限基数。非空宽度具有至少两个稳定局面，因而 distinctPairs 的分母在题面所用正宽度上有意义。",
+    "preparer": "site-publication-09a0aa444c3ad3114b7244178f1eb47af346324b",
+    "reviewer": "site-review-OqnvSzTn8sCyc1W56b4IHJCXoz6Nco6K3ofPcD2C6E0",
+    "source_sha256": "3e9cf4cb74e1b21628d64d7ea3750bcf111b3c1d5d61a2169f07558026f3934b",
+    "target_digest": "da9be0c1518978c73db71319b88fa19a7515c040ca44d4e78593ef377b8f97ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yoav Binyamin",
+      "Evan Kniffen"
+    ],
+    "locator": "Section 5.3, item 4, p. 15, from “Moreover, what is the probability” through “the subexponential decay of this probability”.",
+    "path": "README.md",
+    "prior_credit": "Binyamin and Kniffen define the game in Definitions 1.1–1.3, count stable positions in Proposition 2.2, and classify game isomorphism in Corollary 5.1.",
+    "revision": "09a0aa444c3ad3114b7244178f1eb47af346324b",
+    "sha256": "3e9cf4cb74e1b21628d64d7ea3750bcf111b3c1d5d61a2169f07558026f3934b"
+  },
+  "source_digest": "3e9cf4cb74e1b21628d64d7ea3750bcf111b3c1d5d61a2169f07558026f3934b",
+  "sources": {
+    "README.md": {
+      "sha256": "3e9cf4cb74e1b21628d64d7ea3750bcf111b3c1d5d61a2169f07558026f3934b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\n\n/-- A chip is a nonempty interval in the base row of a width `n` pyramid. -/\n@[ext]\nstructure PyranimCollision.Interval (n : ℕ) where\n  left : ℕ\n  right : ℕ\n  left_pos : 0 < left\n  left_le_right : left ≤ right\n  right_le_width : right ≤ n\n\ninstance PyranimCollision.instPartialOrder {n : ℕ} : PartialOrder (PyranimCollision.Interval n) where\n  le a b := b.left ≤ a.left ∧ a.right ≤ b.right\n  le_refl a := ⟨le_rfl, le_rfl⟩\n  le_trans _ _ _ hab hbc := ⟨hbc.1.trans hab.1, hab.2.trans hbc.2⟩\n  le_antisymm _ _ hab hba :=\n    PyranimCollision.Interval.ext (Nat.le_antisymm hba.1 hab.1)\n      (Nat.le_antisymm hab.2 hba.2)\n\n/-- All stable positions, including the empty position and positions with gaps. -/\nabbrev PyranimCollision.Stable (n : ℕ) :=\n  {s : Set (PyranimCollision.Interval n) // IsLowerSet s}\n\nvariable {n m : ℕ}\n\n/-- Removing a chip also removes every surviving interval that contains it. -/\ndef PyranimCollision.removeChip (I : PyranimCollision.Stable n)\n    (c : PyranimCollision.Interval n) : PyranimCollision.Stable n :=\n  ⟨{b | b ∈ I.val ∧ ¬ c ≤ b}, fun _ _ hab hb =>\n    ⟨I.property hab hb.1, fun ha => hb.2 (ha.trans hab)⟩⟩\n\ndef PyranimCollision.LeftAbove (c u : PyranimCollision.Interval n) : Prop :=\n  u.left + 1 = c.left ∧ u.right = c.right\n\ndef PyranimCollision.RightAbove (c u : PyranimCollision.Interval n) : Prop :=\n  u.left = c.left ∧ c.right + 1 = u.right\n\ndef PyranimCollision.Visible (I : PyranimCollision.Stable n) (c : PyranimCollision.Interval n) : Prop :=\n  c ∈ I.val ∧ ¬ ((∃ u ∈ I.val, PyranimCollision.LeftAbove c u) ∧\n    (∃ u ∈ I.val, PyranimCollision.RightAbove c u))\n\ndef PyranimCollision.LegalOption (I J : PyranimCollision.Stable n) : Prop :=\n  ∃ c, PyranimCollision.Visible I c ∧ J = PyranimCollision.removeChip I c\n\nabbrev PyranimCollision.Options (I : PyranimCollision.Stable n) :=\n  {J : PyranimCollision.Stable n // PyranimCollision.LegalOption I J}\n\ninstance PyranimCollision.instFinite : Finite (PyranimCollision.Interval n) :=\n  Finite.of_injective\n    (fun c => ((⟨c.left, Nat.lt_succ_of_le (c.left_le_right.trans c.right_le_width)⟩,\n      ⟨c.right, Nat.lt_succ_of_le c.right_le_width⟩) : Fin (n + 1) × Fin (n + 1)))\n    (fun _ _ h =>\n      PyranimCollision.Interval.ext (congrArg (fun p => p.1.val) h)\n        (congrArg (fun p => p.2.val) h))\n\nnoncomputable def PyranimCollision.chipCount (I : PyranimCollision.Stable n) : ℕ := by\n  classical\n  letI := Fintype.ofFinite (PyranimCollision.Interval n)\n  exact I.val.toFinset.card\n\ntheorem PyranimCollision.chipCount_lt_of_option {I J : PyranimCollision.Stable n}\n    (h : PyranimCollision.LegalOption I J) :\n    PyranimCollision.chipCount J < PyranimCollision.chipCount I := by\n  classical\n  obtain ⟨c, hc, rfl⟩ := h\n  have hsub : (PyranimCollision.removeChip I c).val ⊂ I.val :=\n    ⟨fun _ hb => hb.1, fun h => (h hc.1).2 le_rfl⟩\n  apply Finset.card_lt_card\n  simpa only [Set.toFinset_ssubset_toFinset] using hsub\n\ntheorem PyranimCollision.legalOption_wellFounded (n : ℕ) :\n    WellFounded (fun J I : PyranimCollision.Stable n => PyranimCollision.LegalOption I J) :=\n  (measure PyranimCollision.chipCount).wf.mono (fun _ _ h => PyranimCollision.chipCount_lt_of_option h)\n\n/-- Game isomorphism matches the actual successors by a recursive bijection. -/\nnoncomputable def PyranimCollision.GameIso (I : PyranimCollision.Stable n)\n    (J : PyranimCollision.Stable m) : Prop :=\n  ∃ e : PyranimCollision.Options I ≃ PyranimCollision.Options J,\n    ∀ a : PyranimCollision.Options I, PyranimCollision.GameIso a.val (e a).val\ntermination_by PyranimCollision.chipCount I\ndecreasing_by exact PyranimCollision.chipCount_lt_of_option a.property\n\ntheorem PyranimCollision.gameIso_iff (I : PyranimCollision.Stable n) (J : PyranimCollision.Stable m) :\n    PyranimCollision.GameIso I J ↔ ∃ e : PyranimCollision.Options I ≃ PyranimCollision.Options J,\n      ∀ a : PyranimCollision.Options I, PyranimCollision.GameIso a.val (e a).val := by\n  rw [PyranimCollision.GameIso]\n\nabbrev PyranimCollision.CollisionPairs (n : ℕ) :=\n  {p : PyranimCollision.Stable n × PyranimCollision.Stable n // PyranimCollision.GameIso p.1 p.2}\n\nabbrev PyranimCollision.DistinctPairs (n : ℕ) :=\n  {p : PyranimCollision.Stable n × PyranimCollision.Stable n // p.1 ≠ p.2}\n\nabbrev PyranimCollision.DistinctCollisionPairs (n : ℕ) :=\n  {p : PyranimCollision.CollisionPairs n // p.val.1 ≠ p.val.2}\n\nnoncomputable def PyranimCollision.collisionProbability (n : ℕ) : ℝ :=\n  (Nat.card (PyranimCollision.CollisionPairs n) : ℝ) / (Nat.card (PyranimCollision.Stable n) : ℝ) ^ 2\n\nnoncomputable def PyranimCollision.distinctCollisionProbability (n : ℕ) : ℝ :=\n  (Nat.card (PyranimCollision.DistinctCollisionPairs n) : ℝ) /\n    (Nat.card (PyranimCollision.DistinctPairs n) : ℝ)\n\n/-- The two limits of Section 5.3, item 4, for each uniform sampling convention. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => PyranimCollision.collisionProbability n ^ ((n : ℝ)⁻¹)) atTop (𝓝 1) ∧\n  Tendsto PyranimCollision.collisionProbability atTop (𝓝 0) ∧\n  Tendsto (fun n : ℕ => PyranimCollision.distinctCollisionProbability n ^ ((n : ℝ)⁻¹))\n    atTop (𝓝 1) ∧\n  Tendsto PyranimCollision.distinctCollisionProbability atTop (𝓝 0)\n",
+    "state": "preparing",
+    "target_digest": "da9be0c1518978c73db71319b88fa19a7515c040ca44d4e78593ef377b8f97ac"
+  },
+  "target_id": "proposition"
+}
