@@ -16,11 +16,11 @@ private def chipEquiv (n : ℕ) : PyranimCollision.Interval n ≃ Pyranim.Interv
 
 private def positionEquiv (n : ℕ) : PyranimCollision.Stable n ≃ Pyranim.Stable n where
   toFun I :=
-    ⟨{c | (chipEquiv n).symm c ∈ I.val}, fun a b hab hb =>
-      I.property (show (chipEquiv n).symm a ≤ (chipEquiv n).symm b from hab) hb⟩
+    ⟨{c | (chipEquiv n).symm c ∈ I.val}, fun larger smaller hle hmem =>
+      I.property (show (chipEquiv n).symm smaller ≤ (chipEquiv n).symm larger from hle) hmem⟩
   invFun I :=
-    ⟨{c | chipEquiv n c ∈ I.val}, fun a b hab hb =>
-      I.property (show chipEquiv n a ≤ chipEquiv n b from hab) hb⟩
+    ⟨{c | chipEquiv n c ∈ I.val}, fun larger smaller hle hmem =>
+      I.property (show chipEquiv n smaller ≤ chipEquiv n larger from hle) hmem⟩
   left_inv I := by
     apply Subtype.ext
     apply Set.ext
@@ -37,6 +37,7 @@ private def positionEquiv (n : ℕ) : PyranimCollision.Stable n ≃ Pyranim.Stab
 private theorem chip_mem_iff {n : ℕ} (I : PyranimCollision.Stable n)
     (c : PyranimCollision.Interval n) :
     chipEquiv n c ∈ (positionEquiv n I).val ↔ c ∈ I.val := by
+  unfold positionEquiv
   change (chipEquiv n).symm (chipEquiv n c) ∈ I.val ↔ c ∈ I.val
   rw [(chipEquiv n).symm_apply_apply]
 
@@ -55,7 +56,7 @@ private theorem visible_iff {n : ℕ} (I : PyranimCollision.Stable n)
     Pyranim.Visible (positionEquiv n I) (chipEquiv n c) ↔ PyranimCollision.Visible I c := by
   unfold Pyranim.Visible PyranimCollision.Visible
   rw [chip_mem_iff I c, exists_chip_iff I (Pyranim.LeftAbove (chipEquiv n c)),
-    exists_chip_iff I (Pyranim.RightAbove (chipEquiv n c))] <;> rfl
+    exists_chip_iff I (Pyranim.RightAbove (chipEquiv n c))]
 
 private theorem removeChip_eq {n : ℕ} (I : PyranimCollision.Stable n)
     (c : PyranimCollision.Interval n) :
@@ -68,7 +69,7 @@ private theorem removeChip_eq {n : ℕ} (I : PyranimCollision.Stable n)
   rw [chip_mem_iff (PyranimCollision.removeChip I c) d]
   change (d ∈ I.val ∧ ¬ c ≤ d) ↔
     (chipEquiv n d ∈ (positionEquiv n I).val ∧ ¬ chipEquiv n c ≤ chipEquiv n d)
-  rw [chip_mem_iff] <;> rfl
+  rw [chip_mem_iff]
 
 private theorem legalOption_iff {n : ℕ} (I J : PyranimCollision.Stable n) :
     Pyranim.LegalOption (positionEquiv n I) (positionEquiv n J) ↔ PyranimCollision.LegalOption I J := by
